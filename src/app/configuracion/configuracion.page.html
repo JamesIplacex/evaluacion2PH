@@ -1,0 +1,17 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Configuraciones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list>
+    <ion-item>
+      <ion-label> Permitir eliminar citas en el inicio</ion-label>
+      <ion-toggle
+        [ngModel]="permitirEliminar"
+        (ngModelChange)="guardarConfiguracion($event)">
+      </ion-toggle>
+    </ion-item>
+  </ion-list>
+</ion-content>

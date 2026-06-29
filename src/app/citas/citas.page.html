@@ -1,0 +1,73 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Gestion de Citas !</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form #formulario="ngForm">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Agregar nueva Cita!</ion-card-title>
+    </ion-card-header>
+    
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="stacked">Cita</ion-label>
+        <ion-textarea 
+          name="frase"
+          required
+          minlength="5"
+          placeholder="Ingresa una nueva cita"
+          [(ngModel)]="frase"
+          #txtFrase="ngModel">
+        </ion-textarea>    
+      </ion-item>
+      
+      <ion-text 
+        color="danger"
+        *ngIf="txtFrase.invalid && txtFrase.touched">
+        La cita debe contener almenos 5 caracteres.
+      </ion-text>
+      
+      <ion-item>
+        <ion-label position="stacked">Autor</ion-label>
+        <ion-input 
+          name="Autor"
+          required
+          minlength="2"
+          placeholder="Ingrese el Autor de la cita" 
+          [(ngModel)]="autor"
+          #txtAutor="ngModel">
+        </ion-input>    
+      </ion-item>
+      
+      <ion-text 
+        color="danger"
+        *ngIf="txtAutor.invalid && txtAutor.touched">
+        El autor de contener almenos 2 caracteres.
+      </ion-text>
+      
+      <ion-button 
+        expand="block" 
+        color="primary" 
+        (click)="agregarCita()"
+        [disabled]="formulario.invalid">
+        Agregar Cita
+        
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</form>
+
+ <ion-list>
+      <app-cita-card
+        *ngFor="let cita of citas"
+        [cita]="cita"
+        (eliminar)="eliminarCita($event)">
+      </app-cita-card>
+  </ion-list>
+</ion-content>

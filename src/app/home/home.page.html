@@ -1,0 +1,48 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      Citas famosas !
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/configuracion">
+        <ion-icon name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>  
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+    <ion-card *ngIf="citaRandom">
+        <ion-card-content>
+          <h2>
+          {{ citaRandom.frase }}
+        </h2>
+        <p>
+          {{ citaRandom.autor }}
+        </p>
+      </ion-card-content>
+    </ion-card>
+  
+    <ion-button 
+      expand="block" 
+      color="primary"
+      (click)="nuevaCita()">
+      Nueva Cita
+    </ion-button>
+
+    <ion-button
+      *ngIf="permitirEliminar"
+      expand="block"
+      color="medium"
+      (click)="eliminarCitaInicio()">
+      Eliminar Cita
+    </ion-button>
+
+    <ion-button
+      expand="block"
+      color="medium"
+      routerLink="/citas">
+      Gestionar citas    
+    </ion-button>
+</ion-content>
